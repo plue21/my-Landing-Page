@@ -4,10 +4,22 @@
     box-sizing: border-box;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+/* The typing effect */
+@keyframes typing {
+from { width: 0 }
+to { width: 20ch }
+}
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+from, to { background-size: 0 0; }
+50% { background-size: .5em 1.4em; }
+}
+
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap'); */
 
 body {
-  font-family: Roboto, sans-serif;
+  font-family: monospace;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -52,7 +64,8 @@ a {
         color: rgb(13 2 33);
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        /* gap of the hero text */
+        gap: 1.5rem; 
 
         .content-header{
             display: flex;
@@ -69,17 +82,32 @@ a {
             h1 {
                 display: flex;
                 align-items: end;
+                font-size: 3rem;
+                width: 12.1em;
+
+                /* source: https://css-tricks.com/snippets/css/typewriter-effect/ */
+                overflow: hidden; /* Ensures the content is not revealed until the animation */
+
+                /* den cursor als hintergrund malen */
+                /* right 2.5rem -> von der gesamten Breite von h1 wie viel von rechts aus gehen */
+                /* bottom wo der cursor im Rahmen platziert werden sollte */
+                /* .7em -> breite des cursors -> muss in den keyframe "blink-caret" */ 
+                /* .1.5em -> höhe des cursors -> muss in den keyframe "blink-caret" */
+                background: linear-gradient(#0D0221, #0D0221) right bottom / .5em 1.4em no-repeat;
+                white-space: nowrap; /* Keeps the content on a single line */
+                animation: 
+                    typing 3s steps(40), /* wie lange es braucht um den ganzen string zu schreiben geschrieben */
+                    blink-caret .75s step-end 15; /* der cursor blinkt unendlich mal: "infinite;" / der cursor blinkt nur fünfmal INSGESAMT: "5;" */
             }
         }
 
         .text-content{
-            font-size: 23px;
-            word-spacing: 1.5px;
-            line-height: 1.2;
-            
+            font-size: 21px;
+            line-height: 1.5;
         }
 
         .click-me.button{
+            font-family: inherit;
             border: none;
             border-radius: 10px;
             min-height: 3rem;
@@ -102,6 +130,7 @@ a {
     min-height: 190vh;
     padding: 4rem 10rem;
     gap: 5.5rem;
+    font-family: Roboto, sans-serif;
 
 
     h1 {
@@ -149,7 +178,7 @@ a {
 
 
             .card-w-text:hover{
-                transform: scale(1.15);
+                transform: scale(1.2);
             }
         }
 
@@ -164,7 +193,8 @@ a {
 
         
         .quote-content {
-            width: 690px;
+            font-family: Roboto, sans-serif;
+            width: 60rem;
             font-size: 36px;
             font-weight: 300;
             font-style: italic;
@@ -219,7 +249,7 @@ a {
     justify-content: center;
     align-items: center;
     color: #F9FAF8;
-    min-height: 80px;
+    min-height: 70px;
 
     /* absolute goated, underrated */
     margin-top: auto;
